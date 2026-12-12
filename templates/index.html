@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI CLOUDVISION</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">☁ AI CLOUDVISION</div>
+        <span class="status">● AI SYSTEM ONLINE</span>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <p class="tag">ARTIFICIAL INTELLIGENCE • SATELLITE IMAGING</p>
+
+            <h1>See Beyond The Clouds.</h1>
+
+            <p class="subtitle">
+                Transform cloudy satellite images into clear,
+                meaningful Earth observations using AI.
+            </p>
+        </section>
+
+        <section class="upload-section">
+
+            <h2>Satellite Image Processing</h2>
+
+            <p>Upload your satellite image and supporting AI data files.</p>
+
+            {% if error %}
+                <p style="color: #ff6b6b;">{{ error }}</p>
+            {% endif %}
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <div class="upload-box">
+
+                    <div class="upload-icon">☁</div>
+
+                    <h3>Satellite Image Preview</h3>
+
+                    <p>Select the cloudy satellite preview image.</p>
+
+                    <input
+                        type="file"
+                        id="imageInput"
+                        name="image"
+                        accept=".jpg,.jpeg,.png,.tif,.tiff"
+                        required
+                    >
+
+                    <div id="previewDetails"></div>
+
+                    <img
+                        id="previewImage"
+                        src=""
+                        alt="Selected Satellite Image Preview"
+                        style="display: none; max-width: 100%; margin-top: 20px; border-radius: 12px;"
+                    >
+
+                    <p class="formats">Supported formats: JPG, PNG, TIFF</p>
+
+                </div>
+
+                <div class="upload-box" style="margin-top: 25px;">
+
+                    <h3>AI Model Input Data</h3>
+
+                    <p>Upload all four required NPY files.</p>
+
+                    <label for="cloudy"><strong>1. Cloudy Data</strong></label>
+                    <input type="file" id="cloudy" name="cloudy"
+                        accept=".npy" required>
+
+                    <br><br>
+
+                    <label for="radar"><strong>2. Radar Data</strong></label>
+                    <input type="file" id="radar" name="radar"
+                        accept=".npy" required>
+
+                    <br><br>
+
+                    <label for="terrain"><strong>3. Terrain Data</strong></label>
+                    <input type="file" id="terrain" name="terrain"
+                        accept=".npy" required>
+
+                    <br><br>
+
+                    <label for="cloud_opacity"><strong>4. Cloud Opacity Data</strong></label>
+                    <input type="file" id="cloud_opacity"
+                        name="cloud_opacity" accept=".npy" required>
+
+                    <p class="formats">
+                        Supported data format: NPY
+                    </p>
+
+                </div>
+
+                <button type="submit" class="process-btn" id="processBtn">
+                    ✨ Upload & Analyze Image
+                </button>
+
+            </form>
+
+        </section>
+
+        <section class="comparison">
+
+            <h2>Image Comparison</h2>
+
+            <div class="image-grid">
+
+                <div class="image-card">
+
+                    <h3>Original Image</h3>
+
+                    {% if image_url %}
+
+                        <img src="{{ image_url }}"
+                            alt="Original Satellite Image"
+                            style="width: 100%; border-radius: 12px;">
+
+                        {% if image_details %}
+
+                            <div class="image-details">
+
+                                <p><strong>Name:</strong> {{ image_details.name }}</p>
+
+                                <p><strong>Dimensions:</strong>
+                                    {{ image_details.width }} × {{ image_details.height }}
+                                </p>
+
+                                <p><strong>Format:</strong> {{ image_details.format }}</p>
+
+                                <p><strong>Size:</strong> {{ image_details.size }} KB</p>
+
+                            </div>
+
+                        {% endif %}
+
+                    {% else %}
+
+                        <div class="placeholder">
+                            Original satellite image will appear here
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                <div class="image-card">
+
+                    <h3>AI Reconstructed Image</h3>
+
+                    {% if ai_image_url %}
+
+                        <img src="{{ ai_image_url }}"
+                            alt="AI Reconstructed Satellite Image"
+                            style="width: 100%; border-radius: 12px;">
+
+                        <p style="color: #a5b4fc; margin-top: 12px;">
+                            ✨ AI reconstruction completed successfully!
+                        </p>
+
+                    {% else %}
+
+                        <div class="placeholder">
+                            AI processed image will appear here
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        AI CLOUDVISION © 2026 |
+        AI-Powered Satellite Image Reconstruction
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
